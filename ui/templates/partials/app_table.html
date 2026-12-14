@@ -1,0 +1,94 @@
+<div class="table-card">
+  {% if applications %}
+  <div class="table-scroll">
+    <table>
+      <thead>
+        <tr>
+          <th scope="col">Company</th>
+          <th scope="col">Role</th>
+          <th scope="col">Status</th>
+          <th scope="col">Action / Deadline</th>
+          <th scope="col">Confidence</th>
+          <th scope="col">Updated</th>
+          <th scope="col">Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for app in applications %}
+        <tr>
+          <td>
+            <div class="company-cell">
+              <a href="{{ url_for('tracker.application_detail', app_id=app.id) }}">{{ app.company }}</a>
+            </div>
+            {% if app.location or app.job_id %}
+              <div class="sub-meta">
+                {% if app.location %}{{ app.location }}{% endif %}
+                {% if app.location and app.job_id %} · {% endif %}
+                {% if app.job_id %}#{{ app.job_id }}{% endif %}
+              </div>
+            {% endif %}
+          </td>
+          <td>
+            <div>{{ app.role or "—" }}</div>
+            {% if app.recruiter %}
+              <div class="sub-meta">Recruiter: {{ app.recruiter }}</div>
+            {% endif %}
+          </td>
+          <td>
+            <span class="badge badge-{{ app.status | status_tone }}">
+              {{ app.status | status_label }}
+            </span>
+            {% if app.manual_lock %}
+              <div style="margin-top:0.3rem;">
+                <span class="lock-badge" title="Locked by manual edit">Locked</span>
+              </div>
+            {% endif %}
+            {% if app.needs_review %}
+              <div style="margin-top:0.3rem;">
+                <a href="{{ url_for('tracker.review_queue') }}" class="badge badge-warning">Needs Review</a>
+              </div>
+            {% endif %}
+          </td>
+          <td>
+            {% if app.action_required %}
+              <div>{{ app.action_required }}</div>
+            {% else %}
+              <span class="sub-meta">—</span>
+            {% endif %}
+            {% if app.deadline %}
+              <div class="sub-meta">Due: {{ app.deadline }}</div>
+            {% endif %}
+          </td>
+          <td>
+            {% if app.confidence is not none %}
+              {{ "%.0f"|format(app.confidence * 100) }}%
+            {% else %}
+              —
+            {% endif %}
+          </td>
+          <td class="sub-meta">{{ app.updated_at | short_date }}</td>
+          <td>
+            <div class="row-actions">
+              <button type="button"
+                      class="btn btn-sm"
+                      data-evidence-url="{{ url_for('tracker.application_evidence_partial', app_id=app.id) }}">
+                Evidence
+              </button>
+              <a href="{{ url_for('tracker.application_detail', app_id=app.id) }}"
+                 class="btn btn-sm">
+                Edit
+              </a>
+            </div>
+          </td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  {% else %}
+  <div class="empty-state">
+    <h3>No matching applications</h3>
+    <p>Run a Gmail backfill (<code>python scripts/run_sync.py --backfill</code>) or adjust your search filters.</p>
+  </div>
+  {% endif %}
+</div>

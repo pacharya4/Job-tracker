@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}Job Application Tracker{% endblock %}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <div style="display: flex; align-items: center; gap: 1.5rem; flex-wrap: wrap;">
+        <a href="{{ url_for('tracker.dashboard') }}" class="brand">
+          <span>📋</span>
+          <span>Job Tracker</span>
+        </a>
+        <nav class="nav-links" aria-label="Main navigation">
+          <a href="{{ url_for('tracker.dashboard') }}"
+             class="nav-link {% if request.endpoint == 'tracker.dashboard' %}active{% endif %}">
+            Pipeline
+          </a>
+          <a href="{{ url_for('tracker.review_queue') }}"
+             class="nav-link {% if request.endpoint == 'tracker.review_queue' %}active{% endif %}">
+            Needs Review
+            <span id="nav-review-count"
+                  class="nav-pill"
+                  {% if not counts.needs_review %}style="display:none"{% endif %}>
+              {{ counts.needs_review }}
+            </span>
+          </a>
+          <a href="{{ url_for('tracker.activity_log') }}"
+             class="nav-link {% if request.endpoint == 'tracker.activity_log' %}active{% endif %}">
+            Email Log
+          </a>
+        </nav>
+      </div>
+
+      <div class="sync-bar">
+        {% if sync_state is defined and sync_state.get('last_sync_at') %}
+          <span title="Last sync timestamp">
+            Last sync: {{ sync_state.get('last_sync_at') | short_date }}
+          </span>
+        {% endif %}
+        <form method="post" action="{{ url_for('tracker.trigger_sync') }}" style="margin:0;">
+          <input type="hidden" name="next" value="{{ request.full_path }}">
+          <button type="submit" class="btn btn-primary btn-sm">Sync Gmail</button>
+        </form>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% if messages %}
+        <div class="flash-list" role="status" aria-live="polite">
+          {% for category, message in messages %}
+            <div class="flash flash-{{ category }}">{{ message }}</div>
+          {% endfor %}
+        </div>
+      {% endif %}
+    {% endwith %}
+
+    {% block content %}{% endblock %}
+  </main>
+
+  <dialog id="evidence-drawer" class="drawer" aria-labelledby="evidence-drawer-title">
+    <div class="drawer-header">
+      <div>
+        <h2 id="evidence-drawer-title" style="margin:0; font-size:1.05rem;">Evidence &amp; History</h2>
+        <div class="sub-meta">Source emails &amp; LLM extraction details</div>
+      </div>
+      <button type="button" class="btn btn-sm" data-close-drawer aria-label="Close drawer">Close</button>
+    </div>
+    <div id="evidence-drawer-body" class="drawer-body"></div>
+  </dialog>
+
+  <script src="{{ url_for('static', filename='app.js') }}" defer></script>
+</body>
+</html>

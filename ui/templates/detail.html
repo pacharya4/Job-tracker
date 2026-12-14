@@ -1,0 +1,184 @@
+{% extends "base.html" %}
+{% block title %}{{ app.company }} — Job Application Tracker{% endblock %}
+
+{% block content %}
+<div style="display:flex; justify-content:space-between; align-items:center; gap:1rem; flex-wrap:wrap; margin-bottom:1.25rem;">
+  <div>
+    <div class="sub-meta"><a href="{{ url_for('tracker.dashboard') }}">← Back to Pipeline</a></div>
+    <h1 style="margin:0.25rem 0 0; font-size:1.5rem;">{{ app.company }}</h1>
+    <div class="sub-meta">
+      {{ app.role or "Role unspecified" }}
+      {% if app.location %} · {{ app.location }}{% endif %}
+      {% if app.job_id %} · #{{ app.job_id }}{% endif %}
+    </div>
+  </div>
+
+  <div style="display:flex; align-items:center; gap:0.5rem; flex-wrap:wrap;">
+    <span class="badge badge-{{ app.status | status_tone }}">{{ app.status | status_label }}</span>
+    {% if app.manual_lock %}
+      <span class="lock-badge">Locked against sync overwrites</span>
+      <form method="post" action="{{ url_for('tracker.unlock_application_route', app_id=app.id) }}" style="margin:0;">
+        <button type="submit" class="btn btn-sm">Unlock Sync</button>
+      </form>
+    {% endif %}
+  </div>
+</div>
+
+<div class="detail-grid">
+  <section class="panel" aria-labelledby="edit-heading">
+    <h2 id="edit-heading" style="margin-top:0; font-size:1.1rem;">Application Fields &amp; Manual Overrides</h2>
+    <p class="sub-meta" style="margin-top:0; margin-bottom:1rem;">
+      Editing any field creates an audit entry and locks that field so automated email syncs never overwrite it.
+    </p>
+
+    <form method="post" action="{{ url_for('tracker.edit_application', app_id=app.id) }}" class="form-grid">
+      <div class="form-field">
+        <label for="company">
+          <span>Company</span>
+          {% if 'company' in locked_fields %}<span class="lock-badge">Locked</span>{% endif %}
+        </label>
+        <input id="company" type="text" name="company" value="{{ app.company or '' }}" required>
+      </div>
+
+      <div class="form-field">
+        <label for="role">
+          <span>Role</span>
+          {% if 'role' in locked_fields %}<span class="lock-badge">Locked</span>{% endif %}
+        </label>
+        <input id="role" type="text" name="role" value="{{ app.role or '' }}">
+      </div>
+
+      <div class="form-field">
+        <label for="status">
+          <span>Status</span>
+          {% if 'status' in locked_fields %}<span class="lock-badge">Locked</span>{% endif %}
+        </label>
+        <select id="status" name="status">
+          {% for value, meta in status_choices %}
+            <option value="{{ value }}" {% if app.status == value %}selected{% endif %}>
+              {{ meta.label }}
+            </option>
+          {% endfor %}
+        </select>
+      </div>
+
+      <div class="form-field">
+        <label for="location">
+          <span>Location</span>
+          {% if 'location' in locked_fields %}<span class="lock-badge">Locked</span>{% endif %}
+        </label>
+        <input id="location" type="text" name="location" value="{{ app.location or '' }}">
+      </div>
+
+      <div class="form-field">
+        <label for="job_id">
+          <span>Job / Req ID</span>
+          {% if 'job_id' in locked_fields %}<span class="lock-badge">Locked</span>{% endif %}
+        </label>
+        <input id="job_id" type="text" name="job_id" value="{{ app.job_id or '' }}">
+      </div>
+
+      <div class="form-field">
+        <label for="deadline">
+          <span>Deadline</span>
+          {% if 'deadline' in locked_fields %}<span class="lock-badge">Locked</span>{% endif %}
+        </label>
+        <input id="deadline" type="text" name="deadline" value="{{ app.deadline or '' }}" placeholder="YYYY-MM-DD">
+      </div>
+
+      <div class="form-field">
+        <label for="action_required">
+          <span>Action Required</span>
+          {% if 'action_required' in locked_fields %}<span class="lock-badge">Locked</span>{% endif %}
+        </label>
+        <input id="action_required" type="text" name="action_required" value="{{ app.action_required or '' }}">
+      </div>
+
+      <div class="form-field">
+        <label for="recruiter">
+          <span>Recruiter / Interviewer</span>
+          {% if 'recruiter' in locked_fields %}<span class="lock-badge">Locked</span>{% endif %}
+        </label>
+        <input id="recruiter" type="text" name="recruiter" value="{{ app.recruiter or '' }}">
+      </div>
+
+      <div class="form-field full">
+        <label for="summary">
+          <span>Summary / Notes</span>
+          {% if 'summary' in locked_fields %}<span class="lock-badge">Locked</span>{% endif %}
+        </label>
+        <textarea id="summary" name="summary" rows="3">{{ app.summary or '' }}</textarea>
+      </div>
+
+      <div class="form-field full" style="flex-direction:row; justify-content:flex-end; gap:0.5rem;">
+        <button type="submit" class="btn btn-primary">Save &amp; Lock Changes</button>
+      </div>
+    </form>
+
+    {% if edits %}
+      <hr style="border:none; border-top:1px solid var(--border); margin:1.25rem 0;">
+      <h3 style="font-size:0.95rem; margin:0 0 0.6rem;">Manual Edit Audit Trail</h3>
+      <div style="display:flex; flex-direction:column; gap:0.4rem;">
+        {% for edit in edits %}
+          <div class="sub-meta">
+            <strong>{{ edit.field_name }}</strong>:
+            <code>{{ edit.old_value or 'None' }}</code> → <code>{{ edit.new_value or 'None' }}</code>
+            ({{ edit.edited_at | short_date }})
+          </div>
+        {% endfor %}
+      </div>
+    {% endif %}
+  </section>
+
+  <section class="panel" aria-labelledby="evidence-heading">
+    <h2 id="evidence-heading" style="margin-top:0; font-size:1.1rem;">Evidence Timeline ({{ events | length }})</h2>
+
+    {% set links = app.relevant_links | parse_links %}
+    {% if links %}
+      <div style="margin-bottom:1rem;">
+        <div class="stat-label" style="margin-bottom:0.25rem;">Extracted Action Links</div>
+        <ul style="margin:0; padding-left:1.1rem; font-size:0.85rem;">
+          {% for link in links %}
+            <li><a href="{{ link }}" target="_blank" rel="noopener noreferrer">{{ link }}</a></li>
+          {% endfor %}
+        </ul>
+      </div>
+    {% endif %}
+
+    {% if events %}
+      {% for ev in events %}
+        {% set extracted = ev.extracted_data | parse_json %}
+        <article class="event-card">
+          <div class="event-card-header">
+            <span class="badge badge-{{ ev.category | status_tone }}">{{ ev.category | status_label }}</span>
+            <span class="sub-meta">
+              {% if ev.confidence is not none %}{{ "%.0f"|format(ev.confidence * 100) }}% · {% endif %}
+              {{ ev.received_at | short_date }}
+            </span>
+          </div>
+          <div style="font-weight:600; font-size:0.92rem;">{{ ev.subject or "(No subject)" }}</div>
+          <div class="sub-meta" style="margin-bottom:0.5rem;">
+            From: {{ ev.sender or "Unknown" }}
+            {% if ev.llm_model %} · Model: {{ ev.llm_model }}{% endif %}
+            {% if ev.llm_tokens_used %} · {{ ev.llm_tokens_used }} tokens{% endif %}
+          </div>
+
+          {% if extracted.get('summary') %}
+            <p style="font-size:0.86rem; margin:0.4rem 0;">
+              <strong>LLM Reasoning:</strong> {{ extracted.get('summary') }}
+            </p>
+          {% endif %}
+
+          {% if ev.email_snippet %}
+            <div class="snippet-box">{{ ev.email_snippet }}</div>
+          {% else %}
+            <div class="sub-meta">No stored snippet for this email.</div>
+          {% endif %}
+        </article>
+      {% endfor %}
+    {% else %}
+      <p class="sub-meta">No email events linked yet.</p>
+    {% endif %}
+  </section>
+</div>
+{% endblock %}

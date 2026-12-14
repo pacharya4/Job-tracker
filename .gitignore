@@ -1,0 +1,30 @@
+# Secrets
+.env
+*.db
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+*.egg-info/
+dist/
+build/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# macOS
+.DS_Store
+
+# OAuth tokens & logs
+token.json
+credentials.json
+logs/
+*.db-wal
+*.db-shm

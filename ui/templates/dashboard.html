@@ -1,0 +1,57 @@
+{% extends "base.html" %}
+{% block title %}Pipeline — Job Application Tracker{% endblock %}
+
+{% block content %}
+<section class="stats-grid" aria-label="Pipeline summary">
+  <div class="stat-card">
+    <div class="stat-label">Total Tracked</div>
+    <div class="stat-value">{{ counts.total }}</div>
+  </div>
+  <div class="stat-card">
+    <div class="stat-label">Interview / Assess</div>
+    <div class="stat-value">{{ counts.interviewing }}</div>
+  </div>
+  <div class="stat-card">
+    <div class="stat-label">Offers</div>
+    <div class="stat-value">{{ counts.offers }}</div>
+  </div>
+  <div class="stat-card">
+    <div class="stat-label">Rejected</div>
+    <div class="stat-value">{{ counts.rejections }}</div>
+  </div>
+  <div class="stat-card">
+    <div class="stat-label">Needs Review</div>
+    <div class="stat-value">{{ counts.needs_review }}</div>
+  </div>
+</section>
+
+<form id="pipeline-filter-form"
+      class="toolbar"
+      method="get"
+      action="{{ url_for('tracker.dashboard') }}"
+      data-partial-url="{{ url_for('tracker.applications_table_partial') }}">
+  <input type="search"
+         name="q"
+         value="{{ search }}"
+         placeholder="Search company or role…"
+         aria-label="Search company or role">
+
+  <select name="status" aria-label="Filter by status">
+    <option value="">All active statuses</option>
+    {% for value, meta in status_choices %}
+      <option value="{{ value }}" {% if status_filter == value %}selected{% endif %}>
+        {{ meta.label }}
+      </option>
+    {% endfor %}
+  </select>
+
+  <button type="submit" class="btn">Filter</button>
+  {% if status_filter or search %}
+    <a href="{{ url_for('tracker.dashboard') }}" class="btn">Reset</a>
+  {% endif %}
+</form>
+
+<div id="applications-table-container">
+  {% include "partials/app_table.html" %}
+</div>
+{% endblock %}

@@ -1,0 +1,116 @@
+{% extends "base.html" %}
+{% block title %}Needs Review — Job Application Tracker{% endblock %}
+
+{% block content %}
+<div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:1.25rem; flex-wrap:wrap; gap:0.75rem;">
+  <div>
+    <h1 style="margin:0; font-size:1.45rem;">Needs Review Queue</h1>
+    <p class="sub-meta" style="margin:0.25rem 0 0;">
+      Low-confidence extractions or ambiguous company matches waiting for confirmation.
+    </p>
+  </div>
+</div>
+
+<div id="review-list" class="review-list">
+  {% if items %}
+    {% for entry in items %}
+      {% set app = entry.app %}
+      {% set events = entry.events %}
+      <div class="review-card" data-review-card>
+        <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:1rem; flex-wrap:wrap;">
+          <div>
+            <h2 style="margin:0; font-size:1.1rem;">{{ app.company }} — {{ app.role or "Role unspecified" }}</h2>
+            <div class="sub-meta">
+              Status: <span class="badge badge-{{ app.status | status_tone }}">{{ app.status | status_label }}</span>
+              {% if app.confidence is not none %}
+                · Confidence: <strong>{{ "%.0f"|format(app.confidence * 100) }}%</strong>
+              {% endif %}
+              {% if app.job_id %} · #{{ app.job_id }}{% endif %}
+            </div>
+          </div>
+          <a href="{{ url_for('tracker.application_detail', app_id=app.id) }}" class="btn btn-sm">Full Detail</a>
+        </div>
+
+        {% if app.summary %}
+          <p style="margin:0.75rem 0 0.5rem; font-size:0.9rem;">{{ app.summary }}</p>
+        {% endif %}
+
+        {% if events %}
+          {% set latest = events[-1] %}
+          <div style="margin-top:0.75rem;">
+            <div class="sub-meta" style="margin-bottom:0.3rem;">
+              Latest Email: <strong>{{ latest.subject }}</strong> from {{ latest.sender }}
+            </div>
+            {% if latest.email_snippet %}
+              <div class="snippet-box">{{ latest.email_snippet }}</div>
+            {% endif %}
+          </div>
+        {% endif %}
+
+        <form method="post"
+              action="{{ url_for('tracker.resolve_review', app_id=app.id) }}"
+              data-review-form
+              style="margin-top:1rem;">
+          <div class="form-grid">
+            <div class="form-field">
+              <label for="fix-company-{{ app.id }}">Company</label>
+              <input id="fix-company-{{ app.id }}" type="text" name="company" value="{{ app.company or '' }}">
+            </div>
+            <div class="form-field">
+              <label for="fix-role-{{ app.id }}">Role</label>
+              <input id="fix-role-{{ app.id }}" type="text" name="role" value="{{ app.role or '' }}">
+            </div>
+            <div class="form-field">
+              <label for="fix-status-{{ app.id }}">Status</label>
+              <select id="fix-status-{{ app.id }}" name="status">
+                {% for value, meta in status_choices %}
+                  <option value="{{ value }}" {% if app.status == value %}selected{% endif %}>
+                    {{ meta.label }}
+                  </option>
+                {% endfor %}
+              </select>
+            </div>
+            <div class="form-field">
+              <label for="fix-jobid-{{ app.id }}">Job ID</label>
+              <input id="fix-jobid-{{ app.id }}" type="text" name="job_id" value="{{ app.job_id or '' }}">
+            </div>
+          </div>
+
+          <div class="review-actions">
+            <button type="submit" name="action" value="approve" class="btn btn-success btn-sm">
+              Approve As-Is
+            </button>
+            <button type="submit" name="action" value="fix" class="btn btn-primary btn-sm">
+              Save Fix &amp; Lock
+            </button>
+            <button type="submit" name="action" value="dismiss" class="btn btn-danger btn-sm">
+              Dismiss (Irrelevant)
+            </button>
+
+            {% if entry.merge_candidates %}
+              <div style="display:flex; gap:0.4rem; align-items:center; margin-left:auto; flex-wrap:wrap;">
+                <select name="target_application_id" aria-label="Select application to merge into">
+                  <option value="">Merge into existing…</option>
+                  {% for cand in entry.merge_candidates %}
+                    <option value="{{ cand.id }}">
+                      #{{ cand.id }} — {{ cand.company }} ({{ cand.role or 'No role' }})
+                    </option>
+                  {% endfor %}
+                </select>
+                <button type="submit" name="action" value="merge" class="btn btn-sm">
+                  Merge
+                </button>
+              </div>
+            {% endif %}
+          </div>
+        </form>
+      </div>
+    {% endfor %}
+  {% else %}
+    <div class="panel empty-state">
+      <h3>All caught up!</h3>
+      <p>No applications currently need manual review.</p>
+    </div>
+  {% endif %}
+</div>
+{% endblock %}

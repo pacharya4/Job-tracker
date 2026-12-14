@@ -1,0 +1,412 @@
+[
+  {
+    "id": "msg_001_app_received",
+    "threadId": "thread_acme_swe_001",
+    "labelIds": ["INBOX", "UNREAD"],
+    "snippet": "Thank you for applying to the Software Engineer position at Acme Corp...",
+    "internalDate": "1731600000000",
+    "payload": {
+      "headers": [
+        {"name": "From", "value": "recruiting@acme-corp.com"},
+        {"name": "To", "value": "candidate@gmail.com"},
+        {"name": "Subject", "value": "Application Received - Software Engineer at Acme Corp"},
+        {"name": "Date", "value": "Thu, 14 Nov 2024 10:00:00 -0600"}
+      ],
+      "body": {
+        "data": ""
+      }
+    },
+    "body_text": "Dear Candidate,\n\nThank you for your interest in the Software Engineer position (Job ID: ACM-2024-0892) at Acme Corp in Austin, TX.\n\nWe have received your application and our recruiting team will review it shortly. You can expect to hear from us within 2 weeks.\n\nBest regards,\nAcme Corp Talent Acquisition Team",
+    "_test_meta": {
+      "expected_category": "application_received",
+      "expected_company": "Acme Corp",
+      "expected_role": "Software Engineer",
+      "expected_job_id": "ACM-2024-0892",
+      "expected_location": "Austin, TX",
+      "should_pass_prefilter": true
+    }
+  },
+  {
+    "id": "msg_002_rejection_explicit",
+    "threadId": "thread_globex_da_002",
+    "labelIds": ["INBOX"],
+    "snippet": "After careful consideration, we have decided not to move forward...",
+    "internalDate": "1731700000000",
+    "payload": {
+      "headers": [
+        {"name": "From", "value": "no-reply@hire.lever.co"},
+        {"name": "To", "value": "candidate@gmail.com"},
+        {"name": "Subject", "value": "Update on your application to Globex Industries"},
+        {"name": "Date", "value": "Fri, 15 Nov 2024 11:46:40 -0600"}
+      ],
+      "body": {
+        "data": ""
+      }
+    },
+    "body_text": "Hi Candidate,\n\nThank you for taking the time to apply for the Data Analyst role at Globex Industries.\n\nAfter careful consideration, we have decided not to move forward with your application at this time. We encourage you to apply for future openings that match your skills.\n\nWe wish you the best in your job search.\n\nSincerely,\nThe Globex Industries Hiring Team",
+    "_test_meta": {
+      "expected_category": "rejection",
+      "expected_company": "Globex Industries",
+      "expected_role": "Data Analyst",
+      "should_pass_prefilter": true,
+      "notes": "Generic ATS sender (lever.co) — company name only in body"
+    }
+  },
+  {
+    "id": "msg_003_rejection_vague",
+    "threadId": "thread_initech_swe_003",
+    "labelIds": ["INBOX"],
+    "snippet": "We appreciate your interest and the time you invested...",
+    "internalDate": "1731800000000",
+    "payload": {
+      "headers": [
+        {"name": "From", "value": "talent@initech-solutions.com"},
+        {"name": "To", "value": "candidate@gmail.com"},
+        {"name": "Subject", "value": "Following up on your Initech application"},
+        {"name": "Date", "value": "Sat, 16 Nov 2024 15:33:20 -0600"}
+      ],
+      "body": {
+        "data": ""
+      }
+    },
+    "body_text": "Dear Candidate,\n\nWe appreciate your interest in Initech Solutions and the time you invested in our interview process.\n\nAfter much deliberation, we have decided to move forward with other candidates whose experience more closely aligns with our current needs. This was a very competitive search, and we were impressed by your qualifications.\n\nWe will keep your resume on file and may reach out if a suitable role opens up in the future.\n\nWarm regards,\nSarah Chen\nTalent Acquisition, Initech Solutions",
+    "_test_meta": {
+      "expected_category": "rejection",
+      "expected_company": "Initech Solutions",
+      "expected_role": null,
+      "notes": "Vague rejection — no specific role mentioned, 'move forward with other candidates' phrasing"
+    }
+  },
+  {
+    "id": "msg_004_interview_invite",
+    "threadId": "thread_wayne_swe_004",
+    "labelIds": ["INBOX", "IMPORTANT", "UNREAD"],
+    "snippet": "We'd like to invite you for a technical phone screen...",
+    "internalDate": "1731900000000",
+    "payload": {
+      "headers": [
+        {"name": "From", "value": "recruiter@wayneenterprises.com"},
+        {"name": "To", "value": "candidate@gmail.com"},
+        {"name": "Subject", "value": "Interview Invitation - Junior Software Engineer at Wayne Enterprises"},
+        {"name": "Date", "value": "Sun, 17 Nov 2024 19:20:00 -0600"}
+      ],
+      "body": {
+        "data": ""
+      }
+    },
+    "body_text": "Hi Candidate,\n\nGreat news! We reviewed your application for the Junior Software Engineer role (Req #WE-7823) and would love to move forward.\n\nWe'd like to schedule a 45-minute technical phone screen with one of our senior engineers. Please use the link below to select a time that works for you:\n\nhttps://calendly.com/wayne-recruiting/phone-screen\n\nPlease book a slot by November 22, 2024.\n\nLooking forward to speaking with you!\n\nBest,\nMarcus Johnson\nTechnical Recruiter\nWayne Enterprises\nPhone: (555) 123-4567",
+    "_test_meta": {
+      "expected_category": "interview_invite",
+      "expected_company": "Wayne Enterprises",
+      "expected_role": "Junior Software Engineer",
+      "expected_job_id": "WE-7823",
+      "expected_action_required": "Book interview slot",
+      "expected_deadline": "2024-11-22",
+      "expected_links": ["https://calendly.com/wayne-recruiting/phone-screen"],
+      "has_pii": true,
+      "pii_fields": ["phone number: (555) 123-4567"],
+      "should_pass_prefilter": true
+    }
+  },
+  {
+    "id": "msg_005_assessment",
+    "threadId": "thread_stark_swe_005",
+    "labelIds": ["INBOX", "UNREAD"],
+    "snippet": "Please complete the following coding assessment...",
+    "internalDate": "1732000000000",
+    "payload": {
+      "headers": [
+        {"name": "From", "value": "assessments@hackerrank.com"},
+        {"name": "To", "value": "candidate@gmail.com"},
+        {"name": "Subject", "value": "Coding Assessment from Stark Technologies"},
+        {"name": "Date", "value": "Mon, 18 Nov 2024 23:06:40 -0600"}
+      ],
+      "body": {
+        "data": ""
+      }
+    },
+    "body_text": "Hello Candidate,\n\nStark Technologies has invited you to complete a HackerRank coding assessment for the Software Engineer I position.\n\nAssessment Details:\n- Duration: 90 minutes\n- Topics: Data Structures, Algorithms, Python\n- Deadline: November 25, 2024 at 11:59 PM PST\n\nStart your assessment: https://www.hackerrank.com/tests/abc123/take\n\nPlease complete this assessment before the deadline. If you have any questions, contact the Stark Technologies recruiting team.\n\nGood luck!\nHackerRank Team",
+    "_test_meta": {
+      "expected_category": "assessment",
+      "expected_company": "Stark Technologies",
+      "expected_role": "Software Engineer I",
+      "expected_action_required": "Complete coding assessment",
+      "expected_deadline": "2024-11-25",
+      "expected_links": ["https://www.hackerrank.com/tests/abc123/take"],
+      "should_pass_prefilter": true
+    }
+  },
+  {
+    "id": "msg_006_offer",
+    "threadId": "thread_oscorp_da_006",
+    "labelIds": ["INBOX", "IMPORTANT", "STARRED", "UNREAD"],
+    "snippet": "We are thrilled to extend an offer for the Data Analyst position...",
+    "internalDate": "1732100000000",
+    "payload": {
+      "headers": [
+        {"name": "From", "value": "hr@oscorp-industries.com"},
+        {"name": "To", "value": "candidate@gmail.com"},
+        {"name": "Subject", "value": "Offer Letter - Data Analyst, Oscorp Industries"},
+        {"name": "Date", "value": "Wed, 20 Nov 2024 02:53:20 -0600"}
+      ],
+      "body": {
+        "data": ""
+      }
+    },
+    "body_text": "Dear Candidate,\n\nOn behalf of Oscorp Industries, we are thrilled to extend an offer for the Data Analyst position based in New York, NY.\n\nPlease find your formal offer letter attached. Key details:\n- Start Date: January 6, 2025\n- Location: New York, NY (hybrid)\n- Please sign and return by December 1, 2024\n\nTo accept, please sign the offer letter via DocuSign: https://docusign.com/offer/xyz789\n\nIf you have any questions, feel free to reach out directly.\n\nCongratulations!\nDr. Amanda Torres\nDirector of People Operations\nOscorp Industries\n123 Science Ave, New York, NY 10001\nPhone: (555) 987-6543",
+    "_test_meta": {
+      "expected_category": "offer",
+      "expected_company": "Oscorp Industries",
+      "expected_role": "Data Analyst",
+      "expected_location": "New York, NY",
+      "expected_action_required": "Sign and return offer letter",
+      "expected_deadline": "2024-12-01",
+      "expected_links": ["https://docusign.com/offer/xyz789"],
+      "has_pii": true,
+      "pii_fields": ["phone: (555) 987-6543", "address: 123 Science Ave, New York, NY 10001"],
+      "should_pass_prefilter": true
+    }
+  },
+  {
+    "id": "msg_007_recruiter_outreach",
+    "threadId": "thread_recruiter_007",
+    "labelIds": ["INBOX"],
+    "snippet": "I came across your profile and think you'd be a great fit...",
+    "internalDate": "1732200000000",
+    "payload": {
+      "headers": [
+        {"name": "From", "value": "alex.recruiter@talentfirm.io"},
+        {"name": "To", "value": "candidate@gmail.com"},
+        {"name": "Subject", "value": "Exciting SWE opportunity at a Series B startup"},
+        {"name": "Date", "value": "Thu, 21 Nov 2024 06:40:00 -0600"}
+      ],
+      "body": {
+        "data": ""
+      }
+    },
+    "body_text": "Hi Candidate,\n\nI came across your profile and think you'd be a great fit for a Junior Software Engineer role at one of our portfolio companies, NovaTech (Series B, 150 employees, remote-first).\n\nThe role involves:\n- Full-stack development (Python/React)\n- Working on ML-powered products\n- Competitive salary ($90K-$110K) + equity\n\nWould you be open to a quick 15-minute call this week to discuss?\n\nBest,\nAlex Rivera\nSenior Technical Recruiter\nTalentFirm\nalex.recruiter@talentfirm.io",
+    "_test_meta": {
+      "expected_category": "recruiter_outreach",
+      "expected_company": "NovaTech",
+      "expected_role": "Junior Software Engineer",
+      "notes": "Third-party recruiter — real company is NovaTech, not TalentFirm",
+      "should_pass_prefilter": true
+    }
+  },
+  {
+    "id": "msg_008_status_viewed",
+    "threadId": "thread_acme_swe_001",
+    "labelIds": ["INBOX"],
+    "snippet": "Your application has been viewed by the hiring team...",
+    "internalDate": "1732300000000",
+    "payload": {
+      "headers": [
+        {"name": "From", "value": "notifications@jobs.ashbyhq.com"},
+        {"name": "To", "value": "candidate@gmail.com"},
+        {"name": "Subject", "value": "Acme Corp viewed your application"},
+        {"name": "Date", "value": "Fri, 22 Nov 2024 10:26:40 -0600"}
+      ],
+      "body": {
+        "data": ""
+      }
+    },
+    "body_text": "Hi Candidate,\n\nGood news — your application for Software Engineer at Acme Corp has been viewed by the hiring team.\n\nWe'll let you know if there are any updates.\n\nBest,\nAcme Corp via Ashby",
+    "_test_meta": {
+      "expected_category": "status_update_other",
+      "expected_company": "Acme Corp",
+      "expected_role": "Software Engineer",
+      "notes": "Same thread as msg_001 — should link to existing application. 'Viewed' should NOT change pipeline status.",
+      "should_pass_prefilter": true,
+      "same_thread_as": "msg_001_app_received"
+    }
+  },
+  {
+    "id": "msg_009_job_alert_digest",
+    "threadId": "thread_digest_009",
+    "labelIds": ["INBOX", "CATEGORY_PROMOTIONS"],
+    "snippet": "15 new Software Engineer jobs matching your preferences...",
+    "internalDate": "1732400000000",
+    "payload": {
+      "headers": [
+        {"name": "From", "value": "notifications@linkedin.com"},
+        {"name": "To", "value": "candidate@gmail.com"},
+        {"name": "Subject", "value": "15 new jobs you might like: Software Engineer in Austin, TX"},
+        {"name": "Date", "value": "Sat, 23 Nov 2024 14:13:20 -0600"}
+      ],
+      "body": {
+        "data": ""
+      }
+    },
+    "body_text": "Here are jobs we think you'll be interested in:\n\n1. Software Engineer at TechCo — Austin, TX — $95K-$120K\n2. Junior Developer at WebStart — Remote — $80K-$100K\n3. Data Engineer at DataFlow Inc — Dallas, TX — $90K-$115K\n...\n\nSee all 15 jobs: https://linkedin.com/jobs/alerts/12345\n\nManage your job alert preferences: https://linkedin.com/settings/alerts",
+    "_test_meta": {
+      "expected_category": "irrelevant",
+      "notes": "Job alert digest — MUST be filtered out by pre-filter (CATEGORY_PROMOTIONS + 'jobs you might like' subject pattern)",
+      "should_pass_prefilter": false
+    }
+  },
+  {
+    "id": "msg_010_promo_marketing",
+    "threadId": "thread_promo_010",
+    "labelIds": ["INBOX", "CATEGORY_PROMOTIONS"],
+    "snippet": "Get 50% off our premium career coaching package...",
+    "internalDate": "1732500000000",
+    "payload": {
+      "headers": [
+        {"name": "From", "value": "marketing@careerboost.com"},
+        {"name": "To", "value": "candidate@gmail.com"},
+        {"name": "Subject", "value": "🚀 Land your dream tech job — 50% off Career Coaching"},
+        {"name": "Date", "value": "Sun, 24 Nov 2024 18:00:00 -0600"}
+      ],
+      "body": {
+        "data": ""
+      }
+    },
+    "body_text": "Hi there!\n\nStruggling to get interviews? Our AI-powered resume optimization and mock interview coaching has helped 10,000+ candidates land offers at FAANG companies.\n\nFor a limited time, get 50% off:\nhttps://careerboost.com/promo/blackfriday\n\nUse code TECHCAREER50 at checkout.\n\nTo unsubscribe: https://careerboost.com/unsubscribe",
+    "_test_meta": {
+      "expected_category": "irrelevant",
+      "notes": "Marketing/promotional email — MUST be filtered out (CATEGORY_PROMOTIONS + 'unsubscribe' in body)",
+      "should_pass_prefilter": false
+    }
+  },
+  {
+    "id": "msg_011_interview_followup",
+    "threadId": "thread_wayne_swe_004",
+    "labelIds": ["INBOX", "UNREAD"],
+    "snippet": "Thank you for the great conversation yesterday...",
+    "internalDate": "1732600000000",
+    "payload": {
+      "headers": [
+        {"name": "From", "value": "recruiter@wayneenterprises.com"},
+        {"name": "To", "value": "candidate@gmail.com"},
+        {"name": "Subject", "value": "Re: Interview Invitation - Junior Software Engineer at Wayne Enterprises"},
+        {"name": "Date", "value": "Mon, 25 Nov 2024 21:46:40 -0600"}
+      ],
+      "body": {
+        "data": ""
+      }
+    },
+    "body_text": "Hi Candidate,\n\nThank you for the great conversation with our team yesterday! Everyone was impressed with your problem-solving approach.\n\nWe'd like to invite you to the next round — a virtual onsite consisting of:\n1. System Design (45 min)\n2. Coding Interview (45 min)\n3. Behavioral Interview (30 min)\n\nPlease use this link to pick a date next week: https://calendly.com/wayne-recruiting/virtual-onsite\n\nLet me know if you have any questions.\n\nBest,\nMarcus Johnson\nTechnical Recruiter, Wayne Enterprises",
+    "_test_meta": {
+      "expected_category": "interview_followup",
+      "expected_company": "Wayne Enterprises",
+      "expected_role": "Junior Software Engineer",
+      "expected_action_required": "Schedule virtual onsite",
+      "expected_links": ["https://calendly.com/wayne-recruiting/virtual-onsite"],
+      "notes": "Same thread as msg_004 — should link to existing Wayne Enterprises application and update status",
+      "same_thread_as": "msg_004_interview_invite",
+      "should_pass_prefilter": true
+    }
+  },
+  {
+    "id": "msg_012_multi_role_same_company",
+    "threadId": "thread_acme_da_012",
+    "labelIds": ["INBOX", "UNREAD"],
+    "snippet": "Thank you for applying to the Data Analyst position at Acme Corp...",
+    "internalDate": "1732700000000",
+    "payload": {
+      "headers": [
+        {"name": "From", "value": "recruiting@acme-corp.com"},
+        {"name": "To", "value": "candidate@gmail.com"},
+        {"name": "Subject", "value": "Application Received - Data Analyst at Acme Corp"},
+        {"name": "Date", "value": "Wed, 27 Nov 2024 01:33:20 -0600"}
+      ],
+      "body": {
+        "data": ""
+      }
+    },
+    "body_text": "Dear Candidate,\n\nThank you for your interest in the Data Analyst position (Job ID: ACM-2024-1105) at Acme Corp in Austin, TX.\n\nWe have received your application and our recruiting team will review it shortly.\n\nBest regards,\nAcme Corp Talent Acquisition Team",
+    "_test_meta": {
+      "expected_category": "application_received",
+      "expected_company": "Acme Corp",
+      "expected_role": "Data Analyst",
+      "expected_job_id": "ACM-2024-1105",
+      "expected_location": "Austin, TX",
+      "notes": "DIFFERENT role at same company (Acme Corp) — MUST create a NEW application, not merge with msg_001 (SWE role). Different thread_id + different job_id.",
+      "should_pass_prefilter": true
+    }
+  },
+  {
+    "id": "msg_013_generic_ats_sender",
+    "threadId": "thread_umbrella_swe_013",
+    "labelIds": ["INBOX"],
+    "snippet": "Your application status has been updated...",
+    "internalDate": "1732800000000",
+    "payload": {
+      "headers": [
+        {"name": "From", "value": "do-not-reply@myworkdayjobs.com"},
+        {"name": "To", "value": "candidate@gmail.com"},
+        {"name": "Subject", "value": "Application Status Update"},
+        {"name": "Date", "value": "Thu, 28 Nov 2024 05:20:00 -0600"}
+      ],
+      "body": {
+        "data": ""
+      }
+    },
+    "body_text": "Dear Applicant,\n\nThis email is to confirm that your application for the following position has been received:\n\nCompany: Umbrella Corporation\nPosition: Software Development Engineer — New Grad 2025\nRequisition ID: UC-NG-2025-0342\nLocation: San Francisco, CA\n\nYou can track your application status at: https://umbrella.wd5.myworkdayjobs.com/careers/status\n\nPlease do not reply to this email.\n\nUmbrella Corporation HR",
+    "_test_meta": {
+      "expected_category": "application_received",
+      "expected_company": "Umbrella Corporation",
+      "expected_role": "Software Development Engineer — New Grad 2025",
+      "expected_job_id": "UC-NG-2025-0342",
+      "expected_location": "San Francisco, CA",
+      "notes": "Generic ATS sender (myworkdayjobs.com) with vague subject — company and role only in body. Tests LLM body extraction.",
+      "should_pass_prefilter": true
+    }
+  },
+  {
+    "id": "msg_014_forwarded_thread",
+    "threadId": "thread_fwd_014",
+    "labelIds": ["INBOX"],
+    "snippet": "---------- Forwarded message ---------- From: recruiter@bigtech.com...",
+    "internalDate": "1732900000000",
+    "payload": {
+      "headers": [
+        {"name": "From", "value": "friend@gmail.com"},
+        {"name": "To", "value": "candidate@gmail.com"},
+        {"name": "Subject", "value": "Fwd: Referral - Software Engineer at BigTech Inc"},
+        {"name": "Date", "value": "Fri, 29 Nov 2024 09:06:40 -0600"}
+      ],
+      "body": {
+        "data": ""
+      }
+    },
+    "body_text": "Hey! I forwarded this for you — my recruiter friend at BigTech is looking for new grads. Apply through the referral link!\n\n---------- Forwarded message ----------\nFrom: Lisa Park <lisa.park@bigtech.com>\nDate: Nov 28, 2024\nSubject: Referral Opportunity\n\nHi,\n\nWe're hiring Software Engineers for our 2025 new grad class. If you know anyone interested, please share this referral link:\n\nhttps://bigtech.com/careers/apply?ref=LP2024\n\nThanks,\nLisa Park\nSenior Recruiter, BigTech Inc\nPhone: (555) 222-3344\n456 Tech Blvd, Mountain View, CA 94043",
+    "_test_meta": {
+      "expected_category": "recruiter_outreach",
+      "expected_company": "BigTech Inc",
+      "expected_role": "Software Engineer",
+      "has_pii": true,
+      "pii_fields": ["phone: (555) 222-3344", "address: 456 Tech Blvd, Mountain View, CA 94043"],
+      "notes": "Forwarded email — sender is a friend, not the company. Must extract the ACTUAL company (BigTech) from forwarded content, not attribute to friend@gmail.com.",
+      "should_pass_prefilter": true
+    }
+  },
+  {
+    "id": "msg_015_delayed_rejection",
+    "threadId": "thread_acme_swe_001",
+    "labelIds": ["INBOX"],
+    "snippet": "We wanted to follow up regarding your application...",
+    "internalDate": "1735600000000",
+    "payload": {
+      "headers": [
+        {"name": "From", "value": "recruiting@acme-corp.com"},
+        {"name": "To", "value": "candidate@gmail.com"},
+        {"name": "Subject", "value": "Re: Application Received - Software Engineer at Acme Corp"},
+        {"name": "Date", "value": "Tue, 31 Dec 2024 02:26:40 -0600"}
+      ],
+      "body": {
+        "data": ""
+      }
+    },
+    "body_text": "Dear Candidate,\n\nWe wanted to follow up regarding your application for the Software Engineer position (Job ID: ACM-2024-0892) at Acme Corp.\n\nAfter a thorough review, we have decided to pursue candidates whose qualifications more closely match our needs at this time. We truly appreciate your interest in Acme Corp and encourage you to apply for future openings.\n\nThank you for your patience throughout this process.\n\nBest regards,\nAcme Corp Talent Acquisition Team",
+    "_test_meta": {
+      "expected_category": "rejection",
+      "expected_company": "Acme Corp",
+      "expected_role": "Software Engineer",
+      "expected_job_id": "ACM-2024-0892",
+      "notes": "Delayed rejection — arrives 6+ weeks after application (msg_001). Same thread_id as msg_001 and msg_008. Must update existing application status to 'rejection'.",
+      "same_thread_as": "msg_001_app_received",
+      "should_pass_prefilter": true
+    }
+  }
+]

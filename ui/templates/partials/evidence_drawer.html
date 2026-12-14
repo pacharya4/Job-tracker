@@ -1,0 +1,74 @@
+<div style="display:flex; justify-content:space-between; align-items:flex-start; gap:0.75rem; margin-bottom:1rem;">
+  <div>
+    <h3 style="margin:0;">{{ app.company }}</h3>
+    <div class="sub-meta">{{ app.role or "Role unspecified" }}{% if app.job_id %} · #{{ app.job_id }}{% endif %}</div>
+  </div>
+  <span class="badge badge-{{ app.status | status_tone }}">{{ app.status | status_label }}</span>
+</div>
+
+{% if app.summary %}
+  <div style="margin-bottom:1rem;">
+    <div class="stat-label" style="margin-bottom:0.25rem;">AI Summary</div>
+    <p style="margin:0; font-size:0.9rem;">{{ app.summary }}</p>
+  </div>
+{% endif %}
+
+{% set links = app.relevant_links | parse_links %}
+{% if links %}
+  <div style="margin-bottom:1rem;">
+    <div class="stat-label" style="margin-bottom:0.25rem;">Relevant Links</div>
+    <ul style="margin:0; padding-left:1.1rem; font-size:0.85rem;">
+      {% for link in links %}
+        <li><a href="{{ link }}" target="_blank" rel="noopener noreferrer">{{ link }}</a></li>
+      {% endfor %}
+    </ul>
+  </div>
+{% endif %}
+
+<div class="stat-label" style="margin-bottom:0.5rem;">Email Events ({{ events | length }})</div>
+{% if events %}
+  {% for ev in events %}
+    {% set extracted = ev.extracted_data | parse_json %}
+    <div class="event-card">
+      <div class="event-card-header">
+        <span class="badge badge-{{ ev.category | status_tone }}">{{ ev.category | status_label }}</span>
+        <span class="sub-meta">
+          {% if ev.confidence is not none %}Confidence: {{ "%.0f"|format(ev.confidence * 100) }}% · {% endif %}
+          {{ ev.received_at | short_date }}
+        </span>
+      </div>
+      <div style="font-weight:600; font-size:0.88rem; margin-bottom:0.2rem;">{{ ev.subject or "(No subject)" }}</div>
+      <div class="sub-meta" style="margin-bottom:0.5rem;">From: {{ ev.sender or "Unknown" }}</div>
+
+      {% if extracted.get('summary') %}
+        <div style="font-size:0.84rem; margin-bottom:0.5rem;">
+          <strong>Reasoning / Summary:</strong> {{ extracted.get('summary') }}
+        </div>
+      {% endif %}
+
+      {% if ev.email_snippet %}
+        <div class="snippet-box">{{ ev.email_snippet }}</div>
+      {% else %}
+        <div class="sub-meta">No stored snippet for this event.</div>
+      {% endif %}
+    </div>
+  {% endfor %}
+{% else %}
+  <p class="sub-meta">No email events linked to this application.</p>
+{% endif %}
+
+{% if edits %}
+  <div class="stat-label" style="margin:1rem 0 0.5rem;">Manual Edit History ({{ edits | length }})</div>
+  {% for edit in edits %}
+    <div class="sub-meta" style="margin-bottom:0.3rem;">
+      <strong>{{ edit.field_name }}</strong>: "{{ edit.old_value or 'empty' }}" → "{{ edit.new_value or 'empty' }}"
+      ({{ edit.edited_at | short_date }})
+    </div>
+  {% endfor %}
+{% endif %}
+
+<div style="margin-top:1.25rem;">
+  <a href="{{ url_for('tracker.application_detail', app_id=app.id) }}" class="btn btn-primary">
+    Open Full Detail &amp; Edit
+  </a>
+</div>

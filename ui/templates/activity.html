@@ -1,0 +1,70 @@
+{% extends "base.html" %}
+{% block title %}Email Log — Job Application Tracker{% endblock %}
+
+{% block content %}
+<div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:1.25rem; flex-wrap:wrap; gap:0.75rem;">
+  <div>
+    <h1 style="margin:0; font-size:1.45rem;">Email Processing Log</h1>
+    <p class="sub-meta" style="margin:0.25rem 0 0;">
+      Total events: {{ counts.total_events }} · Total LLM tokens used: {{ "{:,}".format(counts.total_tokens) }}
+    </p>
+  </div>
+</div>
+
+<div class="table-card">
+  {% if events %}
+  <div class="table-scroll">
+    <table>
+      <thead>
+        <tr>
+          <th scope="col">Received</th>
+          <th scope="col">Subject &amp; Sender</th>
+          <th scope="col">Category</th>
+          <th scope="col">Processing</th>
+          <th scope="col">Linked Application</th>
+          <th scope="col">Tokens</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for ev in events %}
+        <tr>
+          <td class="sub-meta">{{ ev.received_at | short_date }}</td>
+          <td>
+            <div style="font-weight:600;">{{ ev.subject or "(No subject)" }}</div>
+            <div class="sub-meta">{{ ev.sender }}</div>
+            {% if ev.error_message %}
+              <div class="sub-meta" style="color:var(--danger-text);">{{ ev.error_message }}</div>
+            {% endif %}
+          </td>
+          <td>
+            <span class="badge badge-{{ ev.category | status_tone }}">{{ ev.category | status_label }}</span>
+          </td>
+          <td>
+            <span class="badge badge-neutral">{{ ev.processing_status }}</span>
+          </td>
+          <td>
+            {% if ev.application_id %}
+              <a href="{{ url_for('tracker.application_detail', app_id=ev.application_id) }}">
+                {{ ev.app_company or 'Application #' ~ ev.application_id }}
+              </a>
+              {% if ev.app_role %}
+                <div class="sub-meta">{{ ev.app_role }}</div>
+              {% endif %}
+            {% else %}
+              <span class="sub-meta">—</span>
+            {% endif %}
+          </td>
+          <td class="sub-meta">{{ ev.llm_tokens_used or "0" }}</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  {% else %}
+  <div class="empty-state">
+    <h3>No email events recorded yet</h3>
+    <p>Run <code>python scripts/run_sync.py --backfill</code> or <code>--sample</code> to populate events.</p>
+  </div>
+  {% endif %}
+</div>
+{% endblock %}

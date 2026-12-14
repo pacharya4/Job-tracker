@@ -1,0 +1,34 @@
+Analyze the following email and extract job application information.
+
+Classify the email into exactly ONE of these categories:
+- application_received: Confirmation that an application was submitted/received
+- assessment: Coding challenge, take-home assignment, or skills test invitation
+- interview_invite: Invitation to schedule or attend an interview
+- interview_followup: Post-interview update, next-round invitation, or thank-you from interviewer
+- offer: Job offer or offer letter
+- rejection: Application rejected at any stage (explicit or vague)
+- recruiter_outreach: Unsolicited recruiter message about a role (not from a company you applied to)
+- status_update_other: Generic status update (e.g., "application viewed", auto-replies) that should NOT change pipeline status
+- irrelevant: Not related to a specific job application (newsletters, digests, marketing)
+
+Extract the following fields (use null if not found):
+- company: The hiring company name (not the ATS platform, not the recruiter's firm for third-party recruiters)
+- role: The specific job title/position
+- location: Job location if mentioned
+- job_id: Requisition ID, job code, or reference number
+- status: Same as the classification category
+- action_required: What the candidate needs to do, if anything (e.g., "Schedule interview", "Complete assessment")
+- deadline: ISO 8601 date if a deadline is mentioned (e.g., "2024-11-22")
+- recruiter_or_interviewer: Name of the recruiter or interviewer if mentioned
+- relevant_links: Array of URLs the candidate should act on (scheduling links, assessment links, offer signing)
+- summary: One-sentence summary of what this email means for the application
+- confidence: Your confidence score (0.0-1.0) for the overall extraction
+
+Email metadata:
+- From: {sender}
+- Subject: {subject}
+- Date: {date}
+
+<email_content>
+{body}
+</email_content>
